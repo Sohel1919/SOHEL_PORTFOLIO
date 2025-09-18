@@ -41,7 +41,7 @@ function Contact() {
     {
       name: 'Instagram',
       icon: FaInstagram,
-      href: 'https://instagram.com',
+      href: 'https://www.instagram.com/shaikh_sohel.js/',
       color: 'hover:text-pink-600',
       bgColor: 'hover:bg-pink-600',
       className: 'bg-pink-500'

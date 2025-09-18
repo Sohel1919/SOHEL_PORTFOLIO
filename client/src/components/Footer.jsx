@@ -6,7 +6,7 @@ import {
   FaMapMarkerAlt, 
   FaGithub, 
   FaLinkedin, 
-  FaTwitter,
+  FaDiscord,
   FaInstagram,
   FaArrowUp
 } from 'react-icons/fa';
@@ -64,10 +64,10 @@ function Footer() {
               {/* Social Links */}
               <div className="flex space-x-4">
                 {[
-                  { icon: FaGithub, href: "https://github.com", color: "hover:text-gray-400" },
-                  { icon: FaLinkedin, href: "https://linkedin.com", color: "hover:text-blue-400" },
-                  { icon: FaTwitter, href: "https://twitter.com", color: "hover:text-blue-300" },
-                  { icon: FaInstagram, href: "https://instagram.com", color: "hover:text-pink-400" }
+                  { icon: FaGithub, href: "https://github.com/Sohel1919", color: "hover:text-gray-400" },
+                  { icon: FaLinkedin, href: "https://www.linkedin.com/in/sohel-shaikh-6704b2317?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BagSgfvVGQxG9IBtlLK%2FzHg%3D%3D", color: "hover:text-blue-400" },
+                  { icon: FaDiscord, href: "https://discord.com", color: "hover:text-indigo-400" },
+                  { icon: FaInstagram, href: "https://www.instagram.com/shaikh_sohel.js/", color: "hover:text-pink-400" }
                 ].map((social, index) => (
                   <a
                     key={index}
