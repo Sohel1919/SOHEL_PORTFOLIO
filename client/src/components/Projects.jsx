@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaHeart, FaExternalLinkAlt, FaGithub, FaRegHeart } from 'react-icons/fa';
+import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
 import { SiReact, SiNodedotjs, SiMongodb, SiJavascript, SiFirebase, SiTailwindcss, SiFramer, SiCss3 } from 'react-icons/si';
 import { recentProject as dummyProjects } from '../assets/assets';
+
 const technologyIcons = {
   React: SiReact,
   'Node.js': SiNodedotjs,
@@ -14,20 +15,14 @@ const technologyIcons = {
   CSS3: SiCss3,
 };
 
-
 function Projects() {
   const [isVisible, setIsVisible] = useState(false);
-  const [likedProjects, setLikedProjects] = useState({});
   const [hoveredProject, setHoveredProject] = useState(null);
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setIsVisible(true);
-    const storedLikes = localStorage.getItem('projectLikes');
-    if (storedLikes) {
-      setLikedProjects(JSON.parse(storedLikes));
-    }
 
     // Simulate API call with setTimeout
     const fetchProjects = () => {
@@ -39,17 +34,6 @@ function Projects() {
 
     fetchProjects();
   }, []);
-
-  const toggleLike = (projectId, e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const newLikedProjects = {
-      ...likedProjects,
-      [projectId]: !likedProjects[projectId],
-    };
-    setLikedProjects(newLikedProjects);
-    localStorage.setItem('projectLikes', JSON.stringify(newLikedProjects));
-  };
 
   const TechnologyIcon = ({ icon: Icon, name }) => (
     <div className="relative group" aria-label={name}>
@@ -117,55 +101,21 @@ function Projects() {
               onMouseEnter={() => setHoveredProject(project._id)}
               onMouseLeave={() => setHoveredProject(null)}
             >
-              {/* Project Image */}
+              {/* Project Image - Clean Version */}
               <div className="relative overflow-hidden h-48">
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-70 z-10"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black opacity-0 group-hover:opacity-60 transition-opacity duration-700 z-10"></div>
                 <img 
                   src={project.image} 
                   alt={project.title}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
-                
-                {/* Overlay Content */}
-                <div className="absolute inset-0 z-20 flex flex-col justify-between p-6">
-                  {/* Technologies */}
-                  <div className="flex justify-between items-start">
-                    <div className="flex gap-2 flex-wrap">
-                      {project.technologies.map((tech, idx) => {
-                        const Icon = technologyIcons[tech];
-                        return Icon ? (
-                          <div key={idx} className="p-2 bg-black bg-opacity-50 rounded-lg backdrop-blur-sm">
-                            <Icon className="w-5 h-5 text-primaryColor" />
-                          </div>
-                        ) : null;
-                      })}
-                    </div>
-                    
-                    {/* Like Button */}
-                    <button
-                      onClick={(e) => toggleLike(project._id, e)}
-                      className={`p-2 rounded-full backdrop-blur-sm transition-all duration-300 ${
-                        likedProjects[project._id] 
-                          ? 'bg-red-500 text-white' 
-                          : 'bg-black bg-opacity-50 text-gray-300 hover:bg-red-500 hover:text-white'
-                      }`}
-                      aria-label="Like project"
-                    >
-                      {likedProjects[project._id] ? (
-                        <FaHeart className="w-5 h-5 transition-all duration-300 heart-beat" />
-                      ) : (
-                        <FaRegHeart className="w-5 h-5 transition-all duration-300" />
-                      )}
-                    </button>
-                  </div>
-                  
-                  {/* Project Title */}
-                  <h3 className="text-xl font-bold text-white mt-auto">{project.title}</h3>
-                </div>
               </div>
               
               {/* Project Content */}
               <div className="p-6">
+                {/* Project Title */}
+                <h3 className="text-xl font-bold text-indigo-300 mb-4">{project.title}</h3>
+                
                 <p className="text-gray-300 text-sm mb-6 leading-relaxed">{project.description}</p>
                 
                 {/* Technologies List */}
@@ -183,7 +133,7 @@ function Projects() {
                   </div>
                 </div>
                 
-                {/* Project Actions */}
+                {/* Project Actions - Simplified */}
                 <div className="flex justify-between items-center">
                   <div className="flex items-center space-x-4">
                     <a 
@@ -205,6 +155,23 @@ function Projects() {
                     >
                       <FaGithub className="w-5 h-5" />
                     </a>
+                  </div>
+                  
+                  {/* Technology Icons */}
+                  <div className="flex gap-2">
+                    {project.technologies.slice(0, 3).map((tech, idx) => {
+                      const IconComponent = technologyIcons[tech];
+                      return IconComponent ? (
+                        <div key={idx} className="p-1 bg-black bg-opacity-30 rounded-lg">
+                          <IconComponent className="w-4 h-4 text-primaryColor" />
+                        </div>
+                      ) : null;
+                    })}
+                    {project.technologies.length > 3 && (
+                      <div className="p-1 bg-black bg-opacity-30 rounded-lg text-xs text-gray-300 flex items-center justify-center min-w-[20px]">
+                        +{project.technologies.length - 3}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

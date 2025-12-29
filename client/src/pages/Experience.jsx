@@ -18,7 +18,7 @@ function Experience() {
       id: 1,
       role: "MERN Developer Intern",
       company: "PSK Technologies Pvt. Ltd.",
-      period: "July 2023 - Present",
+      period: "July 2025 - Sept 2025",
       location: "Office - Nagpur, India",
       description: "Developed responsive web applications using React.js and implemented production grade Backend using Node.js and Express.js. Collaborated with the developer team to create RESTful APIs.",
       technologies: ["React", "JavaScript", "Tailwind CSS", "Git" , "Node.js", "MongoDB", "Express.js", "Rest API" , "Razorpay"],
@@ -234,15 +234,15 @@ function Experience() {
             <div className="text-sm text-gray-300">Months Experience</div>
           </div>
           <div className="bg-gray-900 bg-opacity-30 backdrop-blur-md rounded-2xl p-6 text-center border border-borderColor">
-            <div className="text-3xl font-bold text-primaryColor mb-2">15+</div>
+            <div className="text-3xl font-bold text-primaryColor mb-2">{homePageData.totalProject}+</div>
             <div className="text-sm text-gray-300">Projects Completed</div>
           </div>
           <div className="bg-gray-900 bg-opacity-30 backdrop-blur-md rounded-2xl p-6 text-center border border-borderColor">
-            <div className="text-3xl font-bold text-secondaryColor mb-2">10+</div>
+            <div className="text-3xl font-bold text-secondaryColor mb-2">{homePageData.hoursOfCoding}+</div>
             <div className="text-sm text-gray-300">Hours of Coding</div>
           </div>
           <div className="bg-gray-900 bg-opacity-30 backdrop-blur-md rounded-2xl p-6 text-center border border-borderColor">
-            <div className="text-3xl font-bold text-primaryColor mb-2">5+</div>
+            <div className="text-3xl font-bold text-primaryColor mb-2">{homePageData.technologiesMastered}+</div>
             <div className="text-sm text-gray-300">Technologies Mastered</div>
           </div>
         </div>

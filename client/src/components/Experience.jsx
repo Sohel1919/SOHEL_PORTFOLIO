@@ -14,7 +14,7 @@ function Experience() {
       id: 1,
       role: "MERN Developer Intern",
       company: "PSK Technologies Pvt. Ltd.",
-      period: "July 2025 - Present",
+      period: "July 2025 - Sept 2025",
       type: "work",
       icon: <FaBriefcase className="w-4 h-4" />
     },

@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { FaHeart, FaExternalLinkAlt, FaGithub, FaRegHeart, FaSearch, FaFilter } from 'react-icons/fa';
+import { FaExternalLinkAlt, FaGithub, FaSearch, FaFilter } from 'react-icons/fa';
 import { SiReact, SiNodedotjs, SiMongodb, SiJavascript, SiFirebase, SiTailwindcss, SiFramer, SiCss3 } from 'react-icons/si';
 import { toast, Toaster } from 'react-hot-toast';
 import Loader from '../components/Loader.jsx'; 
 import { allProjects as dummyProjects } from '../assets/assets.js';
+
 // Mapping technology strings to their corresponding icon components
 const technologyIcons = {
   "React": SiReact,
@@ -19,7 +20,6 @@ const technologyIcons = {
 
 function Projects() {
   const [isVisible, setIsVisible] = useState(false);
-  const [likedProjects, setLikedProjects] = useState({});
   const [searchQuery, setSearchQuery] = useState('');
   const [difficultyFilter, setDifficultyFilter] = useState('all');
   const [showFilters, setShowFilters] = useState(false);
@@ -39,23 +39,8 @@ function Projects() {
 
   useEffect(() => {
     setIsVisible(true);
-    const storedLikes = localStorage.getItem('projectLikes');
-    if (storedLikes) {
-      setLikedProjects(JSON.parse(storedLikes));
-    }
     fetchProjects();
   }, [fetchProjects]);
-
-  const toggleLike = (projectId, e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const newLikedProjects = {
-      ...likedProjects,
-      [projectId]: !likedProjects[projectId]
-    };
-    setLikedProjects(newLikedProjects);
-    localStorage.setItem('projectLikes', JSON.stringify(newLikedProjects));
-  };
 
   const filteredProjects = projects.filter(project => {
     const matchesSearch = project.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
@@ -256,60 +241,26 @@ function Projects() {
                 }`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                {/* Project Image */}
+                {/* Project Image - Clean Version */}
                 <div className="relative overflow-hidden h-48">
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-70 z-10"></div>
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black opacity-0 group-hover:opacity-60 transition-opacity duration-700 z-10"></div>
                   <img 
                     src={project.image} 
                     alt={project.title}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                   />
                   
-                  {/* Overlay Content */}
-                  <div className="absolute inset-0 z-20 flex flex-col justify-between p-6">
-                    {/* Technologies and Difficulty */}
-                    <div className="flex justify-between items-start">
-                      <div className="flex gap-2 flex-wrap">
-                        {project.technologies.map((tech, idx) => {
-                          const IconComponent = technologyIcons[tech];
-                          return IconComponent ? (
-                            <div key={idx} className="p-2 bg-black bg-opacity-50 rounded-lg backdrop-blur-sm">
-                              <IconComponent className="w-5 h-5 text-primaryColor" />
-                            </div>
-                          ) : null;
-                        })}
-                      </div>
-                      
-                      <div className="flex flex-col items-end gap-2">
-                        {/* Difficulty Badge */}
-                        <DifficultyBadge difficulty={project.difficulty} />
-                        
-                        {/* Like Button */}
-                        <button
-                          onClick={(e) => toggleLike(project._id, e)}
-                          className={`p-2 rounded-full backdrop-blur-sm transition-all duration-300 ${
-                            likedProjects[project._id] 
-                              ? 'bg-red-500 text-white' 
-                              : 'bg-black bg-opacity-50 text-gray-300 hover:bg-red-500 hover:text-white'
-                          }`}
-                          aria-label="Like project"
-                        >
-                          {likedProjects[project._id] ? (
-                            <FaHeart className="w-5 h-5 transition-all duration-300 heart-beat" />
-                          ) : (
-                            <FaRegHeart className="w-5 h-5 transition-all duration-300" />
-                          )}
-                        </button>
-                      </div>
-                    </div>
-                    
-                    {/* Project Title */}
-                    <h3 className="text-xl font-bold text-white mt-auto">{project.title}</h3>
+                  {/* Difficulty badge on image */}
+                  <div className="absolute top-4 right-4 z-20">
+                    <DifficultyBadge difficulty={project.difficulty} />
                   </div>
                 </div>
                 
                 {/* Project Content */}
                 <div className="p-6">
+                  {/* Project Title */}
+                  <h3 className="text-xl font-bold text-primaryColor mb-4">{project.title}</h3>
+                  
                   <p className="text-gray-300 text-sm mb-6 leading-relaxed">{project.description}</p>
                   
                   {/* Technologies List */}
@@ -327,7 +278,7 @@ function Projects() {
                     </div>
                   </div>
                   
-                  {/* Project Actions */}
+                  {/* Project Actions - Simplified without like button */}
                   <div className="flex justify-between items-center">
                     <div className="flex items-center space-x-4">
                       <a 
@@ -351,11 +302,21 @@ function Projects() {
                       </a>
                     </div>
                     
-                    <div className="flex items-center text-gray-400">
-                      <FaHeart className={`w-4 h-4 mr-1 ${likedProjects[project._id] ? 'text-red-500' : ''}`} />
-                      <span className="text-sm">
-                        {likedProjects[project._id] ? 1 : 0}
-                      </span>
+                    {/* Technology Icons */}
+                    <div className="flex gap-2">
+                      {project.technologies.slice(0, 3).map((tech, idx) => {
+                        const IconComponent = technologyIcons[tech];
+                        return IconComponent ? (
+                          <div key={idx} className="p-1 bg-black bg-opacity-30 rounded-lg">
+                            <IconComponent className="w-4 h-4 text-primaryColor" />
+                          </div>
+                        ) : null;
+                      })}
+                      {project.technologies.length > 3 && (
+                        <div className="p-1 bg-black bg-opacity-30 rounded-lg text-xs text-gray-300 flex items-center justify-center min-w-[20px]">
+                          +{project.technologies.length - 3}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
