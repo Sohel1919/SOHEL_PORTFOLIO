@@ -6,7 +6,7 @@ import Rejouice from "./Rejouice.png";
 import cyberCerti from "./cyber-certi.pdf";
 import webDevCerti from "./WEB-DEVELOPMENT.pdf";
 import javaCerti from "./JAVA + DSA.pdf";
-import myResume from "./Sohel Shaikh Full Stack Developer.pdf";
+import myResume from "./Sohel Shaikh Full-Stack Developer.pdf";
 import eduSync from "./EduSync.png";
 import internshipCerti from "./Internship Certificate.pdf";
 import researchPaper from "./Research Paper.pdf";
