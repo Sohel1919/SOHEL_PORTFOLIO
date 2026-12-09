@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { profileImage } from "../assets/assets.js";
+import { profileImage, location } from "../assets/assets.js";
 function About() {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -96,7 +96,7 @@ function About() {
                 </div>
                 <div>
                   <p className="text-gray-400 text-sm">Location</p>
-                  <p className="text-white">Nagpur, Maharashtra</p>
+                  <p className="text-white">{location}</p>
                 </div>
               </div>
 
