@@ -298,5 +298,5 @@ export const allCertifications = [
     description: "Completed comprehensive Cybersecurity training course.",
     link: cyberCerti,
     icon: "💻",
-  },
+  }, 
 ];
