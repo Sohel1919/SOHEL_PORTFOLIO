@@ -10,6 +10,7 @@ import {
   FaInstagram,
   FaDiscord
 } from 'react-icons/fa';
+import { location } from '../assets/assets';
 import { SiGmail, SiLeetcode } from 'react-icons/si';
 import { useForm, ValidationError } from '@formspree/react';
 
@@ -277,7 +278,7 @@ function Contact() {
                     </div>
                     <div>
                       <p className="text-gray-400 text-sm">Location</p>
-                      <p className="text-white">Nagpur, Maharashtra, India</p>
+                      <p className="text-white">{location}</p>
                     </div>
                   </div>
                 </div>

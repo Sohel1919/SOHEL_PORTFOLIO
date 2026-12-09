@@ -56,12 +56,12 @@ function Home() {
           <span className='text-primaryColor'>I'm </span> Sohel Shaikh
         </h1>
         <h2 className='text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-gray-300 mt-2 md:mt-4 font-headingFont px-2'>
-          MERN-STACK DEVELOPER
+          Java Full Stack Developer 
         </h2>
         
         {/* Description */}
         <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 mt-4 md:mt-6 max-w-2xl leading-relaxed px-4">
-          A passionate MERN Stack Developer crafting seamless web experiences with modern technologies.
+          A passionate Java Full Stack Developer crafting seamless web experiences with modern technologies.
         </p>
         
         {/* Stats Cards */}

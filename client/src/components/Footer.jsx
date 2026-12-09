@@ -10,6 +10,7 @@ import {
   FaInstagram,
   FaArrowUp
 } from 'react-icons/fa';
+import { location } from '../assets/assets';
 
 function Footer() {
   const [isVisible, setIsVisible] = useState(false);
@@ -169,7 +170,7 @@ function Footer() {
                   </div>
                   <div>
                     <p className="text-gray-400 text-sm">Location</p>
-                    <p className="text-white">Nagpur, Maharashtra, India</p>
+                    <p className="text-white">{location}</p>
                   </div>
                 </div>
               </div>

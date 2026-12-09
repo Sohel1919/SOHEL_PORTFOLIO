@@ -1,4 +1,4 @@
-import myImage from "./sohel.jpg";
+import myImage from "./sohel.png";
 import ngoConnect from "./ngoConnect.png";
 import Imagify from "./Imagify.png";
 import Grocery from "./Grocery.png";
@@ -13,6 +13,7 @@ import researchPaper from "./Research Paper.pdf";
 
 export const Resume = myResume;
 export const profileImage = myImage;
+export const location = "Pune, Maharashtra, India";
 
 export const homePageData = {
   totalProject: 5,
@@ -27,7 +28,7 @@ export const skills = [
   { name: "CSS", level: 85, color: "#1572B6" },
   { name: "JavaScript", level: 80, color: "#F7DF1E" },
   { name: "GSAP", level: 75, color: "#88CE02" },
-  { name: "Core Java", level: 70, color: "#007396" },
+  { name: "Core Java", level: 80, color: "#007396" },
   { name: "React", level: 75, color: "#61DAFB" },
   { name: "Node js", level: 78, color: "#88CE02" },
 ];
@@ -143,9 +144,9 @@ export const technicalSkills = [
   { name: "MongoDB", level: 65, color: "#47A248", icon: "🍃" },
   { name: "GSAP", level: 65, color: "#88CE02", icon: "✨" },
   { name: "Framer Motion", level: 60, color: "#0055FF", icon: "🎞️" },
-  { name: "Core Java", level: 70, color: "#007396", icon: "☕" },
-  { name: "GitHub", level: 80, color: "#F05032", icon: "🔧" },
-  { name: "MySQL", level: 50, color: "#4479A1", icon: "🐬" },
+  { name: "Core Java", level: 80, color: "#007396", icon: "☕" },
+  { name: "GitHub", level: 70, color: "#F05032", icon: "🔧" },
+  { name: "MySQL", level: 60, color: "#4479A1", icon: "🐬" },
   { name: "C", level: 60, color: "#00599C", icon: "💻" },
 ];
 

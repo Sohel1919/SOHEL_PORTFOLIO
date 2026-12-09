@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { profileImage } from '../assets/assets';
+import { profileImage, location } from '../assets/assets';
+
 
 function About() {
   const [isVisible, setIsVisible] = useState(false);
@@ -75,7 +76,7 @@ function About() {
                 </div>
                 <div>
                   <p className="text-gray-400 text-sm">Location</p>
-                  <p className="text-white font-medium">Nagpur, Maharashtra</p>
+                  <p className="text-white font-medium">{location}</p>
                 </div>
               </div>
               
@@ -123,9 +124,7 @@ function About() {
                 About Me
               </h3>
               <p className="text-gray-300 leading-relaxed">
-                I am a passionate Computer Science & Engineering student with a strong foundation in web development technologies. 
-                Currently pursuing my B.Tech at Tulsiramji Gaikwad Patil College of Engineering & Technology, Nagpur. 
-                I enjoy creating seamless digital experiences and continuously learning new technologies to enhance my skills.
+                I am a passionate Computer Science & Engineering graduate with a strong foundation in software development and web technologies. Having completed my B.Tech (2022–2026) from Tulsiramji Gaikwad Patil College of Engineering & Technology, Nagpur, I enjoy building scalable applications, solving real-world problems, and continuously learning new technologies to enhance my technical skills.
               </p>
             </div>
           </div>
@@ -147,8 +146,8 @@ function About() {
                 <div className="flex-1 order-2 md:order-1 md:pr-8">
                   <div className="bg-gray-900 bg-opacity-50 border border-borderColor rounded-lg p-6">
                     <h3 className="text-xl font-bold text-white mb-2">B.Tech (Computer Science & Engineering)</h3>
-                    <p className="text-primaryColor mb-2">Tulsiramji Gaikwad Patil College of Engineering & Technology, Nagpur</p>
-                    <p className="text-gray-400">Currently pursuing</p>
+                    <p className="text-primaryColor mb-2">Tulsiramji Gaikwad Patil College of Engineering & Technology,Nagpur</p>
+                    <p className="text-gray-400">CGPA : 8.18 in 2026</p>
                   </div>
                 </div>
                 <div className="flex-shrink-0 order-1 md:order-2 w-6 h-6 rounded-full bg-primaryColor border-4 border-white shadow-lg z-10 mx-auto md:mx-0 mb-4 md:mb-0"></div>

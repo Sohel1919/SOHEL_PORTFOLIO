@@ -22,7 +22,7 @@ function Experience() {
       id: 2,
       role: "Computer Science Student",
       company: "TGPCET, Nagpur",
-      period: "2022 - Present",
+      period: "2022 - 2026",
       type: "education",
       icon: <FaGraduationCap className="w-4 h-4" />
     }
