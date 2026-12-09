@@ -202,7 +202,7 @@ function Footer() {
       {/* Scroll to Top Button */}
       <button
         onClick={scrollToTop}
-        className={`fixed bottom-6 right-6 p-3 bg-primaryColor text-white rounded-full shadow-lg transition-all duration-500 transform hover:scale-110 z-[1000] ${
+        className={`fixed bottom-6 right-6 p-3  bg-primaryColor text-white rounded-full shadow-lg transition-all duration-500 transform hover:scale-110 z-[1000] ${
           showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}
         aria-label="Scroll to top"
